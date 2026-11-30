@@ -26,6 +26,9 @@ import {
   CheckCircle2,
   Star,
   Sparkles,
+  Layers,
+  Cpu,
+  ShieldCheck,
 } from "lucide-react";
 
 export const revalidate = 60;
@@ -206,7 +209,14 @@ export default async function HomePage({
                     )}
                   </h1>
 
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-4 flex items-center gap-2.5 text-base sm:text-[17px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+                    <span aria-hidden="true" className="h-0.5 w-6 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                    <span>
+                      {validLocale === "si" ? "ඔබේ දැක්ම, අපේ රාමුව." : "Your Vision, Our Framework."}
+                    </span>
+                  </p>
+
+                  <p className="mt-2.5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)]">
                     {tHome("hero_subheadline")}
                   </p>
 
@@ -261,56 +271,69 @@ export default async function HomePage({
       {isSecVisible("proof_ticker") && (
         <section
           style={secOrderStyle("proof_ticker")}
-          className="relative overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] py-6"
+          className="relative overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] py-10 lg:py-12"
         >
-          <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-5">
-            {(() => {
-              const proofStats =
-                companyData.stats.length > 0
-                  ? companyData.stats
-                  : [
-                    {
-                      id: "st-1",
-                      value: "End-to-End",
-                      suffix: "",
-                      label:
-                        validLocale === "si"
-                          ? "උපායමාර්ග, නිර්මාණය සහ වර්ධනය"
-                          : "Strategy, Build & Growth",
-                    },
-                    {
-                      id: "st-2",
-                      value: "Custom-Built",
-                      suffix: "",
-                      label:
-                        validLocale === "si"
-                          ? "සැකිලි රහිත සුවිශේෂී පද්ධති"
-                          : "Zero Generic Templates",
-                    },
-                    {
-                      id: "st-3",
-                      value: "100",
-                      suffix: "%",
-                      label:
-                        validLocale === "si"
-                          ? "සම්පූර්ණ IP අයිතිය"
-                          : "Full IP Ownership",
-                    },
-                  ];
-              return (
-                <div className="grid grid-cols-3 gap-4 border-b border-[var(--border-subtle)] pb-5 text-center">
-                  {proofStats.map((st) => (
-                    <div key={st.id}>
-                      <p className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
-                        {st.value}
-                        {st.suffix}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">{st.label}</p>
+          <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5 border-b border-[var(--border-subtle)] pb-8">
+              {[
+                {
+                  id: "pillar-end-to-end",
+                  icon: Layers,
+                  title:
+                    validLocale === "si"
+                      ? "ආරම්භයේ සිට අවසානය දක්වා"
+                      : "End-to-End Delivery",
+                  description:
+                    validLocale === "si"
+                      ? "උපායමාර්ග, සුවිශේෂී මෘදුකාංග සහ ඩිජිටල් වර්ධනය එකම වහලක් යටින් — අතරමැදියන් නොමැතිව."
+                      : "Strategy, custom engineering, and digital growth under one roof — no fragmented freelancers or handoffs.",
+                },
+                {
+                  id: "pillar-custom",
+                  icon: Cpu,
+                  title:
+                    validLocale === "si"
+                      ? "සුවිශේෂී පද්ධති නිර්මාණය"
+                      : "Custom-Built Systems",
+                  description:
+                    validLocale === "si"
+                      ? "සාමාන්‍ය සැකිලි නැත. සෑම පද්ධතියක්ම ඔබේ ව්‍යාපාර ආකෘතියට සහ වර්ධනයට ගැළපෙන සේ නිර්මාණය කෙරේ."
+                      : "Zero generic templates. Every platform is architected around your business model and built to scale.",
+                },
+                {
+                  id: "pillar-ip",
+                  icon: ShieldCheck,
+                  title:
+                    validLocale === "si"
+                      ? "100% සම්පූර්ණ IP අයිතිය"
+                      : "100% IP Ownership",
+                  description:
+                    validLocale === "si"
+                      ? "පළමු දිනයේ සිටම ඔබේ කේතය, දත්ත සහ cloud පරිසරයේ සම්පූර්ණ අයිතිය ඔබ සතුය."
+                      : "You own every line of code, your data, and your cloud environment outright from day one.",
+                },
+              ].map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.id}
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-xs transition-all hover:border-emerald-500/40 hover:-translate-y-0.5 hover:shadow-md"
+                  >
+                    <div className="flex items-center gap-3.5 mb-3">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-600/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <h2 className="text-lg font-bold tracking-tight text-[var(--text-primary)] leading-snug">
+                        {pillar.title}
+                      </h2>
                     </div>
-                  ))}
-                </div>
-              );
-            })()}
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
 
             <IndustriesBounceStrip locale={validLocale} />
           </div>
