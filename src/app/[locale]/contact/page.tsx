@@ -1,10 +1,30 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
 import { EnquiryForm } from "@/components/sections/enquiry-form";
+import { buildPageMetadata } from "@/lib/seo";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { MessageCircle, Mail, Phone, Clock, MapPin, ArrowUpRight } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/contact",
+    title: validLocale === "si" ? "අප හා සම්බන්ධ වන්න" : "Contact Us",
+    description:
+      validLocale === "si"
+        ? "WhatsApp, විද්‍යුත් තැපෑල හෝ පෝරමය හරහා Vardhel කණ්ඩායම හා සම්බන්ධ වන්න."
+        : "Start your software or digital growth project with Vardhel. Reach us on WhatsApp, email, or submit your brief for a reply within 24 hours.",
+  });
+}
 
 /**
  * Normalizes Sri Lankan/international phone numbers for clean visual display.

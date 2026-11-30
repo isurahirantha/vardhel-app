@@ -22,15 +22,33 @@ const notoSansSinhala = Noto_Sans_Sinhala({
   display: "swap",
 });
 
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Vardhel | Your Vision, Our Framework",
     template: "%s | Vardhel",
   },
   description:
-    "Custom software solutions, flagship products, and end-to-end social media marketing & business growth partner in Sri Lanka.",
+    "AI-driven business growth systems, custom software engineering, flagship Loom platforms, and digital brand growth partner in Sri Lanka.",
   icons: {
     icon: "/SVG/iconlogo.svg",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Vardhel",
+    title: "Vardhel | Your Vision, Our Framework",
+    description:
+      "AI-driven business growth systems, custom software engineering, flagship Loom platforms, and digital brand growth partner in Sri Lanka.",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Vardhel" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vardhel | Your Vision, Our Framework",
+    description:
+      "AI-driven business growth systems, custom software engineering, flagship Loom platforms, and digital brand growth partner in Sri Lanka.",
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

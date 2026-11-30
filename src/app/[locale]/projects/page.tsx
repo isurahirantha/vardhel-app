@@ -1,10 +1,30 @@
+import type { Metadata } from "next";
 import { getPublishedProjects } from "@/server/services/public-content.service";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { ArrowUpRight, ExternalLink, Share2, MessageCircle } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/projects",
+    title: validLocale === "si" ? "සජීවී ව්‍යාපෘති සහ පාරිභෝගික සාර්ථකත්වය" : "Live Work & Client Projects",
+    description:
+      validLocale === "si"
+        ? "Vardhel විසින් දියත් කළ සජීවී පාරිභෝගික වෙබ් අඩවි, මෘදුකාංග පද්ධති සහ ඩිජිටල් වර්ධන ව්‍යාපෘති."
+        : "Explore live client websites, custom software platforms, and digital growth launches engineered by Vardhel.",
+  });
+}
 
 export default async function ProjectsPage({
   params,

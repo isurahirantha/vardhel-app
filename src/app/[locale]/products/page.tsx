@@ -1,10 +1,30 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { getPublishedProducts } from "@/server/services/public-content.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/products",
+    title: validLocale === "si" ? "Vardhel නිෂ්පාදන" : "Vardhel Products",
+    description:
+      validLocale === "si"
+        ? "EventLoom, CaptureLoom සහ PromoLoom ඇතුළු Vardhel විසින් නිර්මාණය කළ මෘදුකාංග නිෂ්පාදන."
+        : "Explore flagship software platforms engineered by Vardhel—including EventLoom, CaptureLoom, and PromoLoom.",
+  });
+}
 
 export default async function ProductsPage({
   params,

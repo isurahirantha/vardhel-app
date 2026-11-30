@@ -1,10 +1,30 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getApprovedFeedback } from "@/server/services/public-content.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { FeedbackForm } from "@/components/sections/feedback-form";
 import { FeedbackAvatar } from "@/components/ui/feedback-avatar";
 import { Star } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/feedback",
+    title: validLocale === "si" ? "පාරිභෝගික අදහස්" : "Customer Experiences & Reviews",
+    description:
+      validLocale === "si"
+        ? "Vardhel සමඟ කටයුතු කළ ව්‍යාපාරික හවුල්කරුවන්ගේ අත්දැකීම් සහ අදහස්."
+        : "Read verified client stories and share your experience working with Vardhel.",
+  });
+}
 
 export default async function FeedbackPage({
   params,

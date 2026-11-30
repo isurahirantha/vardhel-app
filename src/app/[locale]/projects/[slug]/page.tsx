@@ -1,9 +1,30 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublishedProjects } from "@/server/services/public-content.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, ExternalLink, Share2 } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  const projects = await getPublishedProjects(validLocale);
+  const project = projects.find((p) => p.slug === slug);
+  return buildPageMetadata({
+    locale: validLocale,
+    path: `/projects/${slug}`,
+    title: project?.title || "Client Case Study",
+    description:
+      project?.summary || "Live client project and digital growth case study by Vardhel.",
+    image: project?.coverUrl || undefined,
+  });
+}
 
 export default async function ProjectDetailPage({
   params,

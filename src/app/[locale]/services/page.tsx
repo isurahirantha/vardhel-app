@@ -1,11 +1,31 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPublishedServiceCategories } from "@/server/services/public-content.service";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { CheckCircle2, ArrowUpRight, MessageCircle } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/services",
+    title: validLocale === "si" ? "අපගේ සේවාවන්" : "Services & Capabilities",
+    description:
+      validLocale === "si"
+        ? "අභිරුචි වෙබ්, ජංගම සහ මෘදුකාංග සංවර්ධනය, AI ස්වයංක්‍රීයකරණය සහ ඩිජිටල් අලෙවිකරණ සේවා."
+        : "Custom web and mobile software development, AI-driven workflow automation, and digital brand growth services in Sri Lanka.",
+  });
+}
 
 export default async function ServicesPage({
   params,

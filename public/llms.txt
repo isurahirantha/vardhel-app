@@ -1,0 +1,27 @@
+# Vardhel
+
+> Your Vision, Our Framework — AI-driven business growth systems, custom software engineering, flagship Loom SaaS platforms, and digital brand growth based in Colombo, Sri Lanka.
+
+## About Vardhel
+Vardhel helps ambitious businesses transform ideas into measurable revenue. Backed by VARDHEL, our AI-driven business growth system, we pinpoint high-impact opportunities, engineer custom web/mobile software, and manage digital growth channels with 100% client IP ownership.
+
+## Flagship Products
+- [EventLoom](https://www.vardhel.com/en/products/eventloom): Event operations, bookings, inventory control, and guest intelligence platform.
+- [CaptureLoom](https://www.vardhel.com/en/products/captureloom): Smart studio media delivery, client proofing, and workflow automation.
+- [PromoLoom](https://www.vardhel.com/en/products/promoloom): Campaign tracking, ROI analytics, and customer engagement suite.
+
+## Core Pages
+- [Home (EN)](https://www.vardhel.com/en)
+- [Home (SI)](https://www.vardhel.com/si)
+- [Services](https://www.vardhel.com/en/services)
+- [Products](https://www.vardhel.com/en/products)
+- [Live Work & Projects](https://www.vardhel.com/en/projects)
+- [Growth Partnership](https://www.vardhel.com/en/growth)
+- [About Vardhel](https://www.vardhel.com/en/about)
+- [Contact Us](https://www.vardhel.com/en/contact)
+
+## Contact
+- Website: https://www.vardhel.com
+- Email: hello@vardhel.com
+- Location: Colombo, Sri Lanka
+

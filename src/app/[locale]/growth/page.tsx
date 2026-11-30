@@ -1,7 +1,27 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getPublishedProcessSteps } from "@/server/services/public-content.service";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/growth",
+    title: validLocale === "si" ? "ව්‍යාපාර වර්ධන හවුල්කාරිත්වය" : "Growth Partnership",
+    description:
+      validLocale === "si"
+        ? "VARDHEL AI වර්ධන පද්ධතිය සහ සමාජ මාධ්‍ය ප්‍රවර්ධනය හරහා ඔබේ ව්‍යාපාරය වර්ධනය කරන්න."
+        : "End-to-end digital growth partnership combining software architecture, social media strategy, and measurable lead conversion.",
+  });
+}
 import { buildWhatsAppUrl } from "@/lib/utils";
 import {
   TrendingUp,

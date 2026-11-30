@@ -1,12 +1,33 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getPublishedServiceCategories } from "@/server/services/public-content.service";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { CheckCircle2, MessageCircle, ArrowLeft } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  const categories = await getPublishedServiceCategories(validLocale);
+  const service = categories.flatMap((c) => c.services).find((s) => s.slug === slug);
+  return buildPageMetadata({
+    locale: validLocale,
+    path: `/services/${slug}`,
+    title: service?.title || "Service",
+    description:
+      service?.shortDescription ||
+      "Custom software engineering and digital growth service by Vardhel.",
+  });
+}
 
 export default async function ServiceDetailPage({
   params,

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
 import {
   getPublishedProducts,
@@ -27,6 +29,27 @@ import {
 } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "",
+    title:
+      validLocale === "si"
+        ? "Vardhel | AI බලගැන්වූ ව්‍යාපාරික වර්ධන සහ මෘදුකාංග විසඳුම්"
+        : "Vardhel | AI-Driven Business Growth & Custom Software in Sri Lanka",
+    description:
+      validLocale === "si"
+        ? "VARDHEL AI ව්‍යාපාරික වර්ධන පද්ධතිය, අභිරුචි මෘදුකාංග, Loom නිෂ්පාදන සහ ඩිජිටල් වර්ධන විසඳුම්."
+        : "Grow your business with VARDHEL, our AI-driven business growth system, custom software engineering, flagship Loom platforms, and digital brand growth.",
+  });
+}
 
 export default async function HomePage({
   params,
@@ -75,9 +98,12 @@ export default async function HomePage({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
+    url: SITE_URL,
+    logo: `${SITE_URL}/SVG/iconlogo.svg`,
     description: tHome("philosophy_supporting"),
     email: siteConfig.contactEmail,
     telephone: siteConfig.phone,
+    sameAs: siteConfig.socialLinks.map((s) => s.url).filter(Boolean),
     inLanguage: validLocale,
   };
 

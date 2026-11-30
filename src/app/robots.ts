@@ -1,15 +1,22 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.APP_URL || "https://vardhel.com";
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/admin", "/admin/", "/api/admin/"],
+        allow: ["/", "/api/media/"],
+        disallow: [
+          "/admin",
+          "/admin/",
+          "/api/admin/",
+          "/api/enquiry",
+          "/api/feedback",
+          "/api/health",
+        ],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

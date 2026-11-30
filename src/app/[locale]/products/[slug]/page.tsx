@@ -1,9 +1,36 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getPublishedProductBySlug } from "@/server/services/public-content.service";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { VideoFacade } from "@/components/sections/video-facade";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  const product = await getPublishedProductBySlug(slug, validLocale);
+  if (!product) {
+    return buildPageMetadata({
+      locale: validLocale,
+      path: `/products/${slug}`,
+      title: "Product",
+      description: "Flagship software platform engineered by Vardhel.",
+    });
+  }
+  return buildPageMetadata({
+    locale: validLocale,
+    path: `/products/${product.slug}`,
+    title: product.name,
+    description: product.shortDescription || product.tagline || `${product.name} by Vardhel.`,
+    image: product.coverUrl || undefined,
+  });
+}
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { safeJsonLd } from "@/lib/security/sanitize";
 import {

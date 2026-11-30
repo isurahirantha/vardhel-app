@@ -1,8 +1,28 @@
+import type { Metadata } from "next";
 import { getAboutCompanyData } from "@/server/services/public-content.service";
+import { buildPageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, CheckCircle2, Compass, Target } from "lucide-react";
 
 export const revalidate = 60;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const validLocale = locale === "si" ? "si" : "en";
+  return buildPageMetadata({
+    locale: validLocale,
+    path: "/about",
+    title: validLocale === "si" ? "අප ගැන" : "About Vardhel",
+    description:
+      validLocale === "si"
+        ? "VARDHEL AI ව්‍යාපාරික වර්ධන පද්ධතිය, අපගේ දැක්ම, මෙහෙවර සහ ඩිජිටල් විශේෂඥ කණ්ඩායම."
+        : "Meet Vardhel's digital specialists in Colombo, Sri Lanka—combining VARDHEL AI growth intelligence, custom software, and brand growth.",
+  });
+}
 
 export default async function AboutPage({
   params,
