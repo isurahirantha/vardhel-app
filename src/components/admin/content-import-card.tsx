@@ -12,6 +12,7 @@ interface ImportSummary {
   productCategories: number;
   products: number;
   projects: number;
+  faqs: number;
   pagesContent: number;
 }
 
@@ -110,6 +111,7 @@ export function ContentImportCard() {
             <span>Services: <strong>{summary.services}</strong></span>
             <span>Products: <strong>{summary.products}</strong></span>
             <span>Projects: <strong>{summary.projects}</strong></span>
+            <span>FAQs: <strong>{summary.faqs}</strong></span>
             <span>CMS Pages: <strong>{summary.pagesContent}</strong></span>
           </div>
         </div>

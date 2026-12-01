@@ -67,18 +67,20 @@ export default async function ContactPage({
 
       <div className="relative mx-auto max-w-[1360px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-9 space-y-5">
         {/* Compact Centered Header aligned with Vardhel Emerald Theme */}
-        <div className="mx-auto max-w-xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            {validLocale === "si" ? "සම්බන්ධ වන්න" : "Let's Connect"}
+            {validLocale === "si" ? "සම්බන්ධතා තොරතුරු" : "Contact Information"}
           </span>
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-            {validLocale === "si" ? "අප හා සම්බන්ධ වන්න" : "Contact Us"}
-          </h1>
-          <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
             {validLocale === "si"
-              ? "ඕනෑම ගැටළුවක් හෝ ව්‍යාපෘති අදහසක් තිබේද? අපට පණිවිඩයක් එවන්න!"
-              : "Any question or project idea? Just write us a message!"}
+              ? "ඔබේ ව්‍යාපාරික වර්ධනය ගැන කතා කරමු."
+              : "Let's Talk About Your Business Growth."}
+          </h1>
+          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+            {validLocale === "si"
+              ? "නව වර්ධන අවස්ථා සොයා ගැනීමට, ව්‍යාපාර මෙහෙයුම් වැඩිදියුණු කිරීමට හෝ වඩා හොඳ ඩිජිටල් හැකියාවන් ගොඩනගා ගැනීමට අප හා සම්බන්ධ වන්න."
+              : "Whether you're looking to discover new growth opportunities, improve your business operations or build better digital capabilities, we'd love to hear from you."}
           </p>
         </div>
 
@@ -86,7 +88,7 @@ export default async function ContactPage({
         <div className="mx-auto max-w-[1120px] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 sm:p-3 shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-stretch">
             {/* Left ~40%: Deep Obsidian Contact Information Panel */}
-            <div className="keep-white relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0e192c] via-[#111827] to-[#09090b] p-6 sm:p-8 text-[#ffffff] lg:col-span-5 flex flex-col justify-between gap-8">
+            <div className="keep-white relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0e192c] via-[#111827] to-[#09090b] p-6 sm:p-8 text-[#ffffff] lg:col-span-5 flex flex-col justify-between gap-7">
               {/* Decorative Subtle Ambient Circles (Bottom-Right) */}
               <div
                 aria-hidden="true"
@@ -101,10 +103,10 @@ export default async function ContactPage({
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight !text-[#ffffff]">
                   {validLocale === "si" ? "සම්බන්ධතා තොරතුරු" : "Contact Information"}
                 </h2>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#cbd5e1]">
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#cbd5e1]">
                   {validLocale === "si"
-                    ? "සජීවී කතාබහක් ආරම්භ කිරීමට පණිවිඩයක් එවන්න!"
-                    : "Say something to start a live chat!"}
+                    ? "ඔබේ ව්‍යාපාරික ඉලක්ක සාකච්ඡා කිරීමට සහ VARDHEL ඔබේ ව්‍යාපාරය ඉදිරියට ගෙන යාමට උපකාරී වන ආකාරය දැන ගැනීමට අප හා සම්බන්ධ වන්න."
+                    : "Get in touch with us to discuss your business goals and explore how VARDHEL can help move your business forward."}
                 </p>
               </div>
 
@@ -138,7 +140,17 @@ export default async function ContactPage({
               </div>
 
               {/* Bottom WhatsApp Quick Action */}
-              <div className="relative z-10 pt-2">
+              <div className="relative z-10 space-y-2.5 border-t border-white/10 pt-5">
+                <p className="text-xs font-bold text-[#ffffff]">
+                  {validLocale === "si"
+                    ? "ඉක්මන් කතාබහක් අවශ්‍යද?"
+                    : "Prefer a Quick Conversation?"}
+                </p>
+                <p className="text-xs leading-relaxed text-[#cbd5e1]">
+                  {validLocale === "si"
+                    ? "WhatsApp හරහා අප හා සම්බන්ධ වන්න. ඔබේ ව්‍යාපාර අවශ්‍යතා සාකච්ඡා කිරීමට සහ ඔබේ ප්‍රශ්නවලට පිළිතුරු දීමට අපි සූදානම්."
+                    : "Reach out to us on WhatsApp. We're happy to discuss your business requirements and answer your questions."}
+                </p>
                 <a
                   href={waHref}
                   target="_blank"

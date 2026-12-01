@@ -16,6 +16,7 @@ interface ImportSummary {
   productCategories: number;
   products: number;
   projects: number;
+  faqs: number;
   pagesContent: number;
 }
 
@@ -61,6 +62,7 @@ export async function POST(req: NextRequest) {
       productCategories: 0,
       products: 0,
       projects: 0,
+      faqs: 0,
       pagesContent: 0,
     };
 
@@ -582,6 +584,60 @@ export async function POST(req: NextRequest) {
           }
         }
         summary.pagesContent++;
+      }
+    }
+
+    // 10. FAQs + Translations
+    if (Array.isArray(d.faqs)) {
+      for (const item of d.faqs as Array<{
+        id?: string;
+        group?: string;
+        sortOrder?: number;
+        isPublished?: boolean;
+        translations?: Array<{
+          locale: string;
+          question: string;
+          answer: string;
+          needsReview?: boolean;
+        }>;
+      }>) {
+        if (!item.id) continue;
+        const faq = await prisma.faq.upsert({
+          where: { id: item.id },
+          update: {
+            group: item.group ?? "general",
+            sortOrder: item.sortOrder ?? 0,
+            isPublished: item.isPublished !== false,
+            deletedAt: null,
+          },
+          create: {
+            id: item.id,
+            group: item.group ?? "general",
+            sortOrder: item.sortOrder ?? 0,
+            isPublished: item.isPublished !== false,
+          },
+        });
+        if (Array.isArray(item.translations)) {
+          for (const tr of item.translations) {
+            if (!tr.locale || !tr.question) continue;
+            await prisma.faqTranslation.upsert({
+              where: { faqId_locale: { faqId: faq.id, locale: tr.locale } },
+              update: {
+                question: tr.question,
+                answer: tr.answer ?? "",
+                needsReview: Boolean(tr.needsReview),
+              },
+              create: {
+                faqId: faq.id,
+                locale: tr.locale,
+                question: tr.question,
+                answer: tr.answer ?? "",
+                needsReview: Boolean(tr.needsReview),
+              },
+            });
+          }
+        }
+        summary.faqs++;
       }
     }
 
