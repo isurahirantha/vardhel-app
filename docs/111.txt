@@ -1,0 +1,344 @@
+# **VARDHEL – Business Operations System**
+
+Finalized Implementation Plan · Next.js · TypeScript · Prisma · MySQL
+
+## **1. Objective**
+
+Develop a centralized **Business Operations System** within the VARDHEL Admin Dashboard to manage the complete business lifecycle:
+
+- Client enquiries and project management.
+- Project planning, milestones and task assignments.
+- Client quotations, invoices and payment tracking.
+- Income, expenses, allocations and company reserves.
+- Team management and payroll.
+- Receipts, invoices and supporting document management.
+- Client assets, subscriptions, renewals and SLAs.
+
+The system must remain separate from the public portfolio while connecting to existing `Enquiry`, `Service` and `Product` records.
+
+## **2. Admin navigation structure**
+
+Recommended sidebar structure:
+
+**VARDHEL Admin Dashboard**
+
+**Business Operations**
+
+Overview
+
+Projects & Requests
+
+Tasks & Planning
+
+Quotations & Invoices
+
+Payments & Expenses
+
+Income Allocation
+
+Company Reserves
+
+Team & Payroll
+
+Assets & SLAs
+
+Receipts & Documents
+
+**Business Settings**
+
+- Currency settings
+- Finance categories
+- Income allocation rules
+- Billing and renewal settings
+- Document settings
+
+## **3. Main modules and features**
+
+### **Module 1 – Projects & Requests**
+
+**Purpose:** Manage client engagements from enquiry to project completion.
+
+Features:
+
+- Convert existing enquiries into projects.
+- Create custom projects and product requests.
+- Maintain client information.
+- Generate unique project codes.
+- Manage project stages and statuses.
+- Organize projects into service streams.
+- Track project milestones and tasks.
+- Assign tasks to team members.
+- Track task deadlines and completion.
+- Manage recurring service cycles.
+
+Project workflow:
+
+`Received → Understand → Research → Strategize → Execute → Monitor → Completed`
+
+Project statuses: `ACTIVE`, `ON_HOLD`, `CANCELLED`.
+
+### **Module 2 – Quotations & Invoices**
+
+**Purpose:** Manage client billing and outstanding payments.
+
+Features:
+
+- Create and manage quotations.
+- Generate downloadable PDF quotations.
+- Track quotation acceptance and rejection.
+- Convert accepted quotations into projects or invoices.
+- Generate invoices for projects and recurring services.
+- Support partial and full payments against invoices.
+- Track due dates and overdue invoices.
+- Maintain invoice history.
+
+### **Module 3 – Payments & Expenses**
+
+**Purpose:** Track actual money received and spent by VARDHEL.
+
+Features:
+
+- Record client payments.
+- Record company and project expenses.
+- Support LKR and USD.
+- Store transaction exchange rates and LKR equivalents.
+- Categorize income and expenses.
+- Link payments and expenses to clients and projects.
+- Track payment references and dates.
+- Support refunds and financial adjustments.
+- Generate monthly and yearly financial reports.
+
+Important distinction: invoices represent amounts billed; payments represent actual money received.
+
+### **Module 4 – Income Allocation & Company Reserves**
+
+**Purpose:** Distribute eligible received income according to configurable business rules.
+
+Features:
+
+- Configure income allocation percentages.
+- Allocate received payments into:
+  - Company Reserve
+  - Operations
+  - Team / Partner Pool
+- Maintain allocation history.
+- Track company reserve credits and withdrawals.
+- Track partner and team share balances.
+- Support allocation adjustments and reversals.
+- Maintain historical allocation rules.
+
+Use immutable allocation records and prevent duplicate allocations.
+
+Initial allocation percentages should be configurable, not hardcoded.
+
+### **Module 5 – Team & Payroll**
+
+**Purpose:** Manage team members and monthly compensation.
+
+Features:
+
+- Maintain founders, employees and contractors.
+- Assign team members to projects and tasks.
+- Configure base salaries and compensation arrangements.
+- Calculate project-related bonuses or shares.
+- Generate monthly payroll runs.
+- Review and approve payroll.
+- Record salary and contractor payments.
+- Track payroll history.
+- Integrate payroll expenses with the finance ledger.
+
+Support future statutory payroll requirements such as EPF and ETF where applicable.
+
+### **Module 6 – Assets & SLAs**
+
+**Purpose:** Manage ongoing client infrastructure and service obligations.
+
+Features:
+
+- Track domains and DNS-related services.
+- Track VPS and cloud hosting.
+- Track SSL certificates.
+- Track email workspace subscriptions.
+- Track third-party software and API licenses.
+- Record renewal dates and costs.
+- Record client billing amounts.
+- Calculate potential recurring margins.
+- Maintain client SLA details.
+- Generate renewal alerts.
+- Record renewal payments and invoices.
+- Send renewal reminders.
+
+### **Module 7 – Receipts & Documents Management**
+
+**Purpose:** Maintain centralized, secure storage of all business-related documents.
+
+Features:
+
+- Upload multiple receipts and supporting documents.
+- Attach receipts to expenses.
+- Attach payment proofs to client payments.
+- Attach invoices and quotations to billing records.
+- Attach agreements and documents to projects.
+- Attach renewal documents to client assets.
+- Preview PDF and image files.
+- Download documents securely.
+- Search and filter documents.
+- Archive documents.
+- Maintain upload and access audit logs.
+
+Supported initial file formats:
+
+`PDF, JPG, JPEG, PNG`
+
+Initial upload limit: 10 MB per file.
+
+**Storage approach:**
+
+- Store actual files in private S3-compatible object storage.
+- Store document metadata and relationships in MySQL.
+- Never store files as Base64 in MySQL.
+- Never expose permanent public document URLs.
+
+Use a reusable `Document` model and `DocumentLink` relationships so one upload mechanism works throughout the system.
+
+## **4. Core database models**
+
+Recommended initial database structure:
+
+| Area              | Models                                                             |
+| ----------------- | ------------------------------------------------------------------ |
+| Client management | `Client`                                                           |
+| Projects          | `WorkspaceProject`, `ProjectStream`                                |
+| Planning          | `ProjectMilestone`, `ProjectTask`, `TeamMember`                    |
+| Billing           | `ClientQuotation`, `QuotationItem`, `ClientInvoice`, `InvoiceItem` |
+| Payments          | `ClientPayment`, `FinanceTransaction`                              |
+| Expenses          | `ProjectExpense` or categorized `FinanceTransaction`               |
+| Allocation        | `AllocationRule`, `IncomeAllocation`, `ReserveLedger`              |
+| Payroll           | `PayrollMember`, `PayrollRun`, `PayrollEntry`                      |
+| Assets            | `ClientAsset`, `ClientSla`                                         |
+| Documents         | `Document`, `DocumentLink`                                         |
+| Supporting        | Existing admin users, audit logs and settings                      |
+
+Use Prisma `Decimal` for all monetary amounts. Use suitable precision for exchange rates. Preserve original currency amounts and converted LKR values.
+
+Avoid duplicating the same financial event across multiple independent records.
+
+## **5. Executive dashboard**
+
+The Business Operations overview should provide a consolidated picture of VARDHEL's operations.
+
+Recommended KPIs:
+
+| KPI                   | Description                            |
+| --------------------- | -------------------------------------- |
+| Active Projects       | Projects currently being delivered     |
+| New Requests          | Pending enquiries and product requests |
+| Outstanding Invoices  | Amount clients still owe               |
+| Income Received (MTD) | Actual payments received this month    |
+| Expenses (MTD)        | Actual expenses this month             |
+| Net Cash Flow (MTD)   | Cash received minus cash paid          |
+| Company Reserve       | Current reserve ledger balance         |
+| Pending Payroll       | Approved or unpaid payroll obligations |
+| Upcoming Renewals     | Assets requiring attention             |
+
+Also include:
+
+- Project pipeline.
+- Recent financial transactions.
+- Upcoming deadlines.
+- Overdue invoices.
+- Recent document uploads.
+- Upcoming domain and hosting renewals.
+
+## **6. Recommended implementation phases**
+
+Implement incrementally rather than building all modules together.
+
+1. **Phase 1 – Project Management Foundation**
+   - Client management
+   - Enquiry conversion
+   - Projects and requests
+   - Project streams
+   - Milestones and tasks
+   - Team assignments
+   - Project dashboard
+2. **Phase 2 – Client Billing & Finance**
+   - Quotations
+   - Invoices
+   - Client payments
+   - Expenses
+   - LKR/USD support
+   - Financial dashboard
+   - Basic financial reports
+3. **Phase 3 – Receipts & Documents**
+   - Private file storage
+   - Document upload service
+   - Receipt and invoice attachments
+   - Project document attachments
+   - Central document repository
+   - Preview, download and audit logging
+4. **Phase 4 – Income Allocation & Reserves**
+   - Configurable allocation rules
+   - Company reserve ledger
+   - Team and partner allocations
+   - Allocation history
+   - Reversals and adjustments
+5. **Phase 5 – Team & Payroll**
+   - Team and payroll management
+   - Monthly payroll runs
+   - Bonus calculations
+   - Payroll approvals
+   - Payment tracking
+6. **Phase 6 – Assets & SLAs**
+   - Client asset registry
+   - Domain and hosting renewals
+   - Subscription tracking
+   - SLA management
+   - Renewal alerts and reminders
+7. **Phase 7 – Automation & Intelligence**
+   - Recurring invoice generation
+   - Recurring task generation
+   - Receipt OCR and AI extraction
+   - Automated renewal reminders
+   - Advanced financial and project analytics
+
+## **7. Common technical and security requirements**
+
+Apply these requirements across all modules:
+
+- Protect all administrative operations with `getAdminSession()`.
+- Implement role-based access control.
+- Validate all inputs using Zod.
+- Use Prisma transactions for multi-record financial operations.
+- Use database constraints to prevent duplicate payments and allocations.
+- Never silently delete paid financial records.
+- Maintain audit logs for sensitive operations.
+- Protect payroll and bank information.
+- Use private object storage for documents.
+- Validate uploads and scan files before availability.
+- Implement server-side pagination and filtering.
+- Back up the database and document storage.
+- Add automated tests for critical financial calculations.
+
+## **8. Final implementation decisions**
+
+| Decision            | Recommendation                                    |
+| ------------------- | ------------------------------------------------- |
+| System name         | Business Operations System                        |
+| Main route          | `/admin/finance` or a broader `/admin/operations` |
+| Primary currency    | LKR                                               |
+| Additional currency | USD                                               |
+| Database            | Existing MySQL + Prisma                           |
+| Financial precision | Prisma Decimal                                    |
+| File storage        | Private S3-compatible storage                     |
+| Document management | Shared document service                           |
+| Authentication      | Existing admin authentication                     |
+| Authorization       | Role-based permissions                            |
+| Financial records   | Separate invoices, payments and ledger entries    |
+| Rollout             | Seven incremental phases                          |
+
+**My final recommendation:** Use `/admin/operations` as the main route if you are free to choose. It better represents the complete system than `/admin/finance`, since project delivery, team management, documents and client assets go beyond finance.
+
+Keep `/admin/finance` as a dedicated section within it if you want to preserve the original route.
+
+The result should be one internal VARDHEL platform where you can manage the entire journey: **Enquiry → Client → Project → Delivery → Invoice → Payment → Allocation → Payroll → Ongoing Services**, with receipts and documents available throughout.

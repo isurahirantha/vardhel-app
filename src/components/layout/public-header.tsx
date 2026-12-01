@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { LanguageSwitcher } from "./language-switcher";
 import { ThemeToggle } from "./theme-toggle";
 import { VardhelLogoMark } from "@/components/ui/vardhel-logo-mark";
 import {
@@ -317,9 +316,8 @@ export function PublicHeader({
             </div>
           </nav>
 
-          {/* Right Controls: Compact Language + Theme + Primary CTA */}
+          {/* Right Controls: Theme + Primary CTA */}
           <div className="hidden items-center gap-2 lg:flex">
-            <LanguageSwitcher />
             <ThemeToggle />
             <Link
               href="/contact"
@@ -332,7 +330,6 @@ export function PublicHeader({
 
           {/* Mobile Menu Trigger */}
           <div className="flex items-center gap-2 lg:hidden">
-            <LanguageSwitcher />
             <ThemeToggle />
             <button
               type="button"
