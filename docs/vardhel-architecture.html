@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vardhel — Complete System & Database Architecture</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --obsidian: #0e192c;
+      --obsidian-2: #16243d;
+      --text: #0f172a;
+      --muted: #475569;
+      --emerald: #059669;
+      --emerald-light: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.1);
+      --border: rgba(15, 23, 42, 0.1);
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--obsidian);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #0b1322;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.08em; }
+    .brand span { font-size: 11px; color: #94a3b8; display: block; }
+
+    .nav-group { margin-bottom: 18px; }
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      margin-bottom: 8px;
+      padding-left: 10px;
+    }
+    .nav-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.07); color: #fff; }
+
+    /* Main */
+    .main {
+      padding: 40px 48px 80px;
+      max-width: 1180px;
+      width: 100%;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #0b1322 0%, #0e192c 60%, #132540 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 36px 40px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16,185,129,0.16);
+      border: 1px solid rgba(16,185,129,0.38);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero-banner h2 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero-banner p { color: #cbd5e1; max-width: 720px; font-size: 15px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .meta-row strong { color: #fff; }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    }
+    section h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .sec-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+
+    /* Architecture Layered Diagram */
+    .arch-stack { display: flex; flex-direction: column; gap: 12px; }
+    .arch-layer {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      background: #fcfcfd;
+    }
+    .arch-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .arch-layer-title { font-weight: 700; font-size: 15px; color: var(--obsidian); }
+    .arch-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .arch-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .node {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .arrow-down {
+      text-align: center;
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fafaf8;
+    }
+    .card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--obsidian); }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+
+    /* Code / Tree */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 20px 22px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .c-dir { color: #6ee7b7; font-weight: 700; }
+    .c-com { color: #94a3b8; }
+
+    /* Request Flow Steps */
+    .flow-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .flow-tab {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .flow-tab.active { background: var(--obsidian); color: #fff; border-color: var(--obsidian); }
+    .flow-panel { display: none; }
+    .flow-panel.active { display: block; }
+    .step-list { display: flex; flex-direction: column; gap: 10px; }
+    .step {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fafaf8;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--obsidian);
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step h5 { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .step p { font-size: 13.5px; color: var(--muted); }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #334155;
+      font-weight: 700;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    /* Tech Deep-Dive Cards */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .tech-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tech-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tech-head h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .tech-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tech-what {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .tech-example {
+      background: #f8fafc;
+      border-left: 3px solid var(--emerald);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 13px;
+      font-size: 12.8px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .tech-example strong {
+      color: var(--obsidian);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .mini-diagram {
+      background: var(--obsidian);
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-node {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #f8fafc;
+    }
+    .mini-node.hi {
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .mini-arr { color: #10b981; font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; }
+      .main { padding: 24px 18px 60px; }
+      .grid-2, .grid-3, .tech-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div>
+          <h1>VARDHEL</h1>
+          <span>System Architecture Doc</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Architecture</div>
+        <a class="nav-link" href="#overview">1. High-Level Architecture</a>
+        <a class="nav-link" href="#database">2. Database Architecture (56 Models)</a>
+        <a class="nav-link" href="#folders">3. Code &amp; Folder Structure</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Runtime &amp; Data Flow</div>
+        <a class="nav-link" href="#request-flow">4. Request → Response Lifecycle</a>
+        <a class="nav-link" href="#security">5. Security &amp; Auth Architecture</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Stack Reference</div>
+        <a class="nav-link" href="#tech-stack">6. Technologies Explained</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="hero-banner">
+        <div class="pill">● Production Architecture Reference</div>
+        <h2>Vardhel Web Platform Architecture</h2>
+        <p>
+          Complete technical blueprint covering the Next.js 15 App Router application layers,
+          MySQL + Prisma 6 relational database (56 models with bilingual translation tables),
+          folder structure, end-to-end request/response flows, security controls, and every technology in the stack.
+        </p>
+        <div class="meta-row">
+          <div><strong>Framework:</strong> Next.js 15.2 (App Router) + React 19</div>
+          <div><strong>Database:</strong> MySQL + Prisma 6.4 (56 Models)</div>
+          <div><strong>Locales:</strong> English (<code>en</code>) &amp; Sinhala (<code>si</code>)</div>
+          <div><strong>Deployment:</strong> Docker Standalone</div>
+        </div>
+      </div>
+
+      <!-- 1. HIGH-LEVEL ARCHITECTURE -->
+      <section id="overview">
+        <h3><span class="sec-num">1</span> High-Level Application Architecture</h3>
+        <p class="sec-desc">
+          Vardhel uses a layered, server-first monolithic architecture built on Next.js 15 App Router.
+          Public pages are server-rendered with Incremental Static Regeneration (ISR, <code>revalidate = 60</code>),
+          while the Admin CMS uses session-authenticated Server Actions and REST Route Handlers.
+        </p>
+
+        <div class="arch-stack">
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-title">Layer 1 — Edge &amp; Client Presentation</span>
+              <span class="arch-badge">Browser / CDN / Crawlers</span>
+            </div>
+            <div class="arch-nodes">
+              <span class="node">React 19 Server &amp; Client Components</span>
+              <span class="node">Tailwind CSS v4 + CSS Design Tokens</span>
+              <span class="node">Framer Motion / GSAP / Lenis Smooth Scroll</span>
+              <span class="node">Three.js / React Three Fiber</span>
+              <span class="node">SEO Metadata + JSON-LD + llms.txt</span>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-title">Layer 2 — Middleware &amp; Routing</span>
+              <span class="arch-badge">Next.js Edge / Node</span>
+            </div>
+            <div class="arch-nodes">
+              <span class="node">next-intl Locale Negotiation (/en, /si)</span>
+              <span class="node">Public Routes: src/app/[locale]/**</span>
+              <span class="node">Admin CMS Routes: src/app/admin/**</span>
+              <span class="node">REST API Routes: src/app/api/**</span>
+              <span class="node">Security Headers (CSP, HSTS, X-Frame-Options)</span>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-title">Layer 3 — Application &amp; Security Services</span>
+              <span class="arch-badge">src/server + src/lib</span>
+            </div>
+            <div class="arch-nodes">
+              <span class="node">Server Actions (src/server/actions)</span>
+              <span class="node">Domain Services (src/server/services)</span>
+              <span class="node">Zod Validation + sanitize-html</span>
+              <span class="node">Argon2id + Session + CSRF + TOTP 2FA</span>
+              <span class="node">DB-Backed Rate Limiter + Audit Logging</span>
+            </div>
+          </div>
+
+          <div class="arrow-down">↓</div>
+
+          <div class="arch-layer">
+            <div class="arch-layer-head">
+              <span class="arch-layer-title">Layer 4 — Persistence, Media &amp; Integrations</span>
+              <span class="arch-badge">Data &amp; External</span>
+            </div>
+            <div class="arch-nodes">
+              <span class="node">Prisma ORM 6.4 (@prisma/client)</span>
+              <span class="node">MySQL Relational Database (56 Models)</span>
+              <span class="node">Sharp Image Processing + Local Storage</span>
+              <span class="node">Nodemailer SMTP (Enquiry Notifications)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DATABASE ARCHITECTURE -->
+      <section id="database">
+        <h3><span class="sec-num">2</span> Database Architecture (MySQL + Prisma 6)</h3>
+        <p class="sec-desc">
+          The database uses <strong>MySQL</strong> managed via <strong>Prisma ORM</strong> (<code>prisma/schema.prisma</code>)
+          with <strong>56 relational models</strong>. Multilingual content follows the <strong>Base Table + Translation Table</strong> pattern
+          (e.g., <code>Product</code> + <code>ProductTranslation</code> with <code>@@unique([entityId, locale])</code>), allowing clean indexing,
+          type-safe queries, and scalable localization without duplicating media or structural fields.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h4>1. Auth, Security &amp; Auditing (5 Models)</h4>
+            <p>Admin accounts with Argon2id hashes, TOTP 2FA, revocable sessions, CSRF secrets, rate-limiting, audit trails, and content version snapshots.</p>
+            <div class="tag-list">
+              <span class="tag">AdminUser</span>
+              <span class="tag">AdminSession</span>
+              <span class="tag">RateLimit</span>
+              <span class="tag">AuditLog</span>
+              <span class="tag">ContentRevision</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>2. Internationalization &amp; Global Config (10 Models)</h4>
+            <p>Supported locales (<code>en</code>, <code>si</code>), editable UI strings, global site settings, social links, header/footer nav trees, and homepage section ordering.</p>
+            <div class="tag-list">
+              <span class="tag">Locale</span>
+              <span class="tag">UiString</span>
+              <span class="tag">SiteSetting (+Translation)</span>
+              <span class="tag">SocialLink (+Translation)</span>
+              <span class="tag">NavItem (+Translation)</span>
+              <span class="tag">HomeSection (+Translation)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>3. Services &amp; Flagship Products (14 Models)</h4>
+            <p>Service categories &amp; offerings, plus flagship Loom products with localized features, galleries, external links, and many-to-many tags.</p>
+            <div class="tag-list">
+              <span class="tag">ServiceCategory (+Translation)</span>
+              <span class="tag">Service (+Translation)</span>
+              <span class="tag">ProductCategory (+Translation)</span>
+              <span class="tag">Product (+Translation)</span>
+              <span class="tag">ProductFeature (+Translation)</span>
+              <span class="tag">ProductMedia</span>
+              <span class="tag">ProductLink</span>
+              <span class="tag">ProductTag</span>
+              <span class="tag">ProductTagPivot</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>4. Portfolio Projects &amp; Media (10 Models)</h4>
+            <p>Client case studies, project-service links, social work showcases, gallery media, and centralized uploaded asset records.</p>
+            <div class="tag-list">
+              <span class="tag">Media</span>
+              <span class="tag">ProjectCategory (+Translation)</span>
+              <span class="tag">Project (+Translation)</span>
+              <span class="tag">ProjectService</span>
+              <span class="tag">ProjectLink</span>
+              <span class="tag">ProjectSocialWork (+Translation)</span>
+              <span class="tag">ProjectMedia</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>5. Company, Trust &amp; CMS Pages (13 Models)</h4>
+            <p>Moderated client feedback, FAQs, team members, core values, timeline events, process steps, offers, stats, and rich CMS page content.</p>
+            <div class="tag-list">
+              <span class="tag">Feedback</span>
+              <span class="tag">Faq (+Translation)</span>
+              <span class="tag">TeamMember (+Translation)</span>
+              <span class="tag">CoreValue (+Translation)</span>
+              <span class="tag">TimelineEvent (+Translation)</span>
+              <span class="tag">ProcessStep (+Translation)</span>
+              <span class="tag">Offer (+Translation)</span>
+              <span class="tag">Stat (+Translation)</span>
+              <span class="tag">PageContent (+Translation)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>6. Lead Capture &amp; Enquiries (4 Models)</h4>
+            <p>Contact/consultation enquiries, internal admin notes on leads, and configurable dropdown form options.</p>
+            <div class="tag-list">
+              <span class="tag">Enquiry</span>
+              <span class="tag">EnquiryNote</span>
+              <span class="tag">FormOption (+Translation)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CODE & FOLDER STRUCTURE -->
+      <section id="folders">
+        <h3><span class="sec-num">3</span> Code &amp; Folder Structure</h3>
+        <p class="sec-desc">
+          Clean separation between routing (<code>src/app</code>), reusable UI (<code>src/components</code>),
+          business logic (<code>src/server</code>), and shared utilities/security (<code>src/lib</code>).
+        </p>
+
+<pre><span class="c-dir">Vardhel/</span>
+├── <span class="c-dir">prisma/</span>                        <span class="c-com"># MySQL schema (56 models), migrations, seed.ts</span>
+├── <span class="c-dir">public/</span>                        <span class="c-com"># Static assets: og-image.png, llms.txt, SVG/, images/</span>
+├── <span class="c-dir">scripts/</span>                       <span class="c-com"># Operational scripts (e.g., reset-admin-password.ts)</span>
+├── <span class="c-dir">src/</span>
+│   ├── <span class="c-dir">app/</span>                       <span class="c-com"># Next.js 15 App Router</span>
+│   │   ├── layout.tsx             <span class="c-com"># Root layout, global metadata, fonts, theme provider</span>
+│   │   ├── robots.ts              <span class="c-com"># Dynamic robots.txt generator</span>
+│   │   ├── sitemap.ts             <span class="c-com"># Dynamic XML sitemap (en + si + products + projects)</span>
+│   │   ├── <span class="c-dir">.well-known/</span>           <span class="c-com"># security.txt endpoint</span>
+│   │   ├── <span class="c-dir">[locale]/</span>              <span class="c-com"># Public bilingual pages (en, si)</span>
+│   │   │   ├── page.tsx           <span class="c-com"># Homepage (Hero, Proof Band, Platforms, Process, FAQ)</span>
+│   │   │   ├── about/             <span class="c-com"># About Vardhel</span>
+│   │   │   ├── contact/           <span class="c-com"># Consultation & Enquiry page</span>
+│   │   │   ├── feedback/          <span class="c-com"># Client testimonials & submission</span>
+│   │   │   ├── growth/            <span class="c-com"># Digital growth services</span>
+│   │   │   ├── legal/             <span class="c-com"># Privacy & Terms</span>
+│   │   │   ├── products/          <span class="c-com"># Flagship Loom products & [slug] details</span>
+│   │   │   ├── projects/          <span class="c-com"># Portfolio & [slug] case studies</span>
+│   │   │   └── services/          <span class="c-com"># Custom engineering & services</span>
+│   │   ├── <span class="c-dir">admin/</span>                 <span class="c-com"># Protected Admin CMS (17 modules)</span>
+│   │   │   ├── login/             <span class="c-com"># Password + TOTP 2FA authentication</span>
+│   │   │   ├── home/, pages/, products/, projects/, services/</span>
+│   │   │   ├── enquiries/, feedback/, media/, company/, settings/</span>
+│   │   │   └── translations/, ui-text/, security/, audit-log/, backup/</span>
+│   │   └── <span class="c-dir">api/</span>                   <span class="c-com"># REST Route Handlers</span>
+│   │       ├── admin/             <span class="c-com"># Admin auth, uploads, backup & CRUD endpoints</span>
+│   │       ├── enquiry/           <span class="c-com"># Public lead submission + rate limit + SMTP</span>
+│   │       ├── feedback/          <span class="c-com"># Public feedback submission</span>
+│   │       ├── media/             <span class="c-com"># Secure media streaming (/api/media/[id])</span>
+│   │       └── health/            <span class="c-com"># Container healthcheck endpoint</span>
+│   ├── <span class="c-dir">components/</span>                <span class="c-com"># UI & interactive components</span>
+│   │   ├── admin/                 <span class="c-com"># CMS forms, TipTap rich editor, media pickers</span>
+│   │   ├── animations/            <span class="c-com"># Hero staircase, particles, reel, industries strip</span>
+│   │   ├── landing/               <span class="c-com"># Landing-specific modules</span>
+│   │   ├── layout/                <span class="c-com"># PublicHeader, Footer, LanguageSwitcher</span>
+│   │   ├── providers/             <span class="c-com"># ThemeProvider, Lenis smooth scroll</span>
+│   │   ├── sections/              <span class="c-com"># Reusable page bands</span>
+│   │   └── ui/                    <span class="c-com"># Radix UI primitives & shared widgets</span>
+│   ├── <span class="c-dir">i18n/</span>                      <span class="c-com"># next-intl routing, navigation & request config</span>
+│   ├── <span class="c-dir">lib/</span>                       <span class="c-com"># Shared libraries</span>
+│   │   ├── seo.ts                 <span class="c-com"># Centralized OpenGraph, Twitter, Canonical & hreflang</span>
+│   │   ├── auth/                  <span class="c-com"># Argon2id, session tokens, TOTP 2FA, CSRF</span>
+│   │   ├── security/              <span class="c-com"># Rate limiter, HTML/JSON-LD sanitizers</span>
+│   │   └── storage/               <span class="c-com"># Safe file upload & Sharp image optimization</span>
+│   ├── <span class="c-dir">server/</span>                    <span class="c-com"># Server-only business logic (guarded by server-only)</span>
+│   │   ├── actions/               <span class="c-com"># Next.js Server Actions for mutations</span>
+│   │   └── services/              <span class="c-com"># Prisma query services (public-content, settings, etc.)</span>
+│   └── <span class="c-dir">styles/</span>                    <span class="c-com"># Tailwind v4 globals.css & CSS variables</span>
+├── Dockerfile                     <span class="c-com"># Multi-stage hardened production container</span>
+└── docker-compose.prod.yml        <span class="c-com"># Production web + MySQL orchestration</span></pre>
+      </section>
+
+      <!-- 4. REQUEST -> RESPONSE LIFECYCLE -->
+      <section id="request-flow">
+        <h3><span class="sec-num">4</span> How a Request Flows Through Each Layer</h3>
+        <p class="sec-desc">
+          Switch between the three primary runtime flows in Vardhel to see how requests enter, get validated,
+          touch the database, and return a response.
+        </p>
+
+        <div class="flow-tabs">
+          <button class="flow-tab active" onclick="showFlow('public', this)">A. Public Page (SSR / ISR)</button>
+          <button class="flow-tab" onclick="showFlow('enquiry', this)">B. Public Form Submission (API)</button>
+          <button class="flow-tab" onclick="showFlow('admin', this)">C. Admin CMS Mutation (Auth + Audit)</button>
+        </div>
+
+        <!-- Flow A -->
+        <div id="flow-public" class="flow-panel active">
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h5>Incoming HTTP Request &amp; Middleware</h5>
+                <p>User or crawler requests <code>https://www.vardhel.com/</code>. Next.js middleware (<code>next-intl</code>) detects locale and redirects to <code>/en</code> or <code>/si</code>, attaching security headers.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h5>Route Matching &amp; Metadata Generation</h5>
+                <p><code>src/app/[locale]/page.tsx</code> runs <code>generateMetadata()</code> using <code>src/lib/seo.ts</code> to build canonical URLs, <code>hreflang</code> alternates, Open Graph (<code>/og-image.png</code>), and Twitter cards.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h5>Parallel Server Data Fetching (Service Layer)</h5>
+                <p>The React Server Component calls <code>Promise.all()</code> across <code>src/server/services/*</code> (site config, products, projects, FAQs, feedback, home sections), executing indexed Prisma queries against MySQL.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <h5>HTML Streaming + JSON-LD + ISR Cache</h5>
+                <p>Next.js renders HTML on the server (including sanitized <code>Organization</code> &amp; <code>FAQPage</code> JSON-LD), caches the output for 60s (<code>revalidate = 60</code>), and streams HTML + minimal JS bundles to the browser.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div>
+                <h5>Client Hydration</h5>
+                <p>Interactive islands (<code>PublicHeader</code>, <code>LiveWorkReel</code>, <code>IndustriesBounceStrip</code>, <code>Lenis</code> scroll) hydrate in the browser without re-fetching page data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flow B -->
+        <div id="flow-enquiry" class="flow-panel">
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h5>Client Form Validation</h5>
+                <p>User submits the Contact/Consultation form. <code>react-hook-form</code> + <code>Zod</code> validate required fields on the client before sending <code>POST /api/enquiry</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h5>Rate Limiting &amp; Server Validation</h5>
+                <p>The API Route Handler checks the MySQL <code>rate_limits</code> table by client IP, re-validates the JSON payload with <code>Zod</code>, and sanitizes user input.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h5>Database Persistence</h5>
+                <p>Prisma inserts a new record into the <code>Enquiry</code> table in MySQL with status tracking and metadata.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <h5>Async Email Notification &amp; JSON Response</h5>
+                <p><code>Nodemailer</code> dispatches an SMTP notification to the Vardhel team, and the API returns <code>201 Created</code> JSON to update the UI with a confirmation state.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flow C -->
+        <div id="flow-admin" class="flow-panel">
+          <div class="step-list">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h5>Session, CSRF &amp; 2FA Verification</h5>
+                <p>Admin submits a change from <code>/admin/*</code>. The server verifies the HTTP-only session cookie against <code>AdminSession</code> (hashed token, not expired/revoked) and validates the CSRF token.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h5>Validation &amp; Sanitization</h5>
+                <p>Input is parsed through <code>Zod</code> schemas. Rich HTML from TipTap is cleaned via <code>sanitize-html</code>; uploaded images are processed and stripped of metadata via <code>Sharp</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h5>Transactional DB Write + Audit Log</h5>
+                <p>Prisma writes the updated entity + translation rows, stores a snapshot in <code>ContentRevision</code>, and records who changed what in <code>AuditLog</code>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div>
+                <h5>Cache Revalidation &amp; Response</h5>
+                <p><code>revalidatePath()</code> / <code>revalidateTag()</code> invalidates the affected public ISR routes so changes appear immediately, and the response returns to the Admin UI.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SECURITY ARCHITECTURE -->
+      <section id="security">
+        <h3><span class="sec-num">5</span> Security &amp; Authentication Architecture</h3>
+        <p class="sec-desc">
+          Defense-in-depth controls built directly into the application layer and container runtime.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h4>Authentication &amp; 2FA</h4>
+            <p>Passwords hashed with <strong>Argon2id</strong> (<code>@node-rs/argon2</code>) + strength checks via <code>zxcvbn-ts</code>. Supports TOTP 2FA (<code>otplib</code> + <code>qrcode</code>) and account lockout after failed attempts.</p>
+          </div>
+          <div class="card">
+            <h4>Session &amp; CSRF Protection</h4>
+            <p>Opaque session tokens stored hashed in <code>AdminSession</code> with per-session CSRF secrets, IP/User-Agent tracking, and instant revocation.</p>
+          </div>
+          <div class="card">
+            <h4>Input, Media &amp; XSS Defense</h4>
+            <p>Strict <code>Zod</code> validation, <code>sanitize-html</code> for rich text, safe JSON-LD escaping, DB-backed rate limiting, and hardened <code>/api/media/[id]</code> streaming with path traversal protection.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TECH STACK -->
+      <section id="tech-stack">
+        <h3><span class="sec-num">6</span> Technologies Used — What Each Does, Simple Examples &amp; Diagrams</h3>
+        <p class="sec-desc">
+          A practical, plain-English breakdown of every core technology in Vardhel, how it works under the hood, and a concrete example from this codebase.
+        </p>
+
+        <div class="tech-grid">
+          <!-- Next.js 15 & React 19 -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Next.js 15.2 &amp; React 19</h4>
+              <span class="tech-cat">Core Framework</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Runs both the frontend UI and backend server in one project. Pages render on the server first (fast &amp; SEO-friendly), then only interactive widgets hydrate in the browser.
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">Browser Request</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">Next.js Server (RSC)</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">HTML + JSON-LD</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              When someone visits <code>/en/products</code>, Next.js fetches products on the server, caches the rendered HTML for 60s (ISR), and sends ready-to-read HTML immediately to Google and the user.
+            </div>
+          </div>
+
+          <!-- TypeScript 5.7 -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>TypeScript 5.7</h4>
+              <span class="tech-cat">Language</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Adds strict compile-time type checking on top of JavaScript so bugs (like missing fields, undefined values, or wrong API shapes) are caught before deployment.
+            </p>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              If a database column on <code>Product</code> is renamed, running <code>npm run typecheck</code> immediately highlights every component and service that needs updating.
+            </div>
+          </div>
+
+          <!-- MySQL + Prisma ORM -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>MySQL + Prisma ORM 6.4</h4>
+              <span class="tech-cat">Database</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> MySQL stores all structured data in 57 relational tables. Prisma translates clean TypeScript method calls into safe, parameterized SQL queries automatically.
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">prisma.product.findMany()</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">Typed SQL</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">MySQL Tables</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              Instead of writing raw SQL joins, <code>prisma.project.findMany({ include: { translations: true } })</code> fetches every project with its English &amp; Sinhala text in one type-safe call.
+            </div>
+          </div>
+
+          <!-- next-intl -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>next-intl 3.26</h4>
+              <span class="tech-cat">Bilingual i18n</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Manages multilingual URL routing and text translations so the entire site works seamlessly in both English (<code>/en</code>) and Sinhala (<code>/si</code>).
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">/</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">next-intl Middleware</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">/en or /si</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              Calling <code>tHome("hero_subheadline")</code> automatically returns the English paragraph on <code>/en</code> and the Sinhala translation on <code>/si</code>.
+            </div>
+          </div>
+
+          <!-- Tailwind CSS v4 & Radix UI -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Tailwind CSS v4, Radix UI &amp; next-themes</h4>
+              <span class="tech-cat">Styling &amp; UI</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Tailwind styles components with utility classes tied to Vardhel's CSS variables (Obsidian, Emerald, Warm Stone). Radix UI provides accessible modals, dropdowns, and toasts; <code>next-themes</code> powers Light/Dark mode.
+            </p>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              Switching to Dark Mode flips <code>--bg-surface</code> and <code>--text-primary</code> automatically across every card, navbar dropdown, and dialog without rewriting styles.
+            </div>
+          </div>
+
+          <!-- Framer Motion, GSAP, Three.js, Lenis -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Framer Motion, GSAP, Three.js &amp; Lenis</h4>
+              <span class="tech-cat">Motion &amp; 3D</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Creates smooth, high-FPS visual polish: <strong>Lenis</strong> adds silky inertia scrolling, <strong>Three.js / R3F</strong> renders lightweight 3D/particle backgrounds, and <strong>Framer Motion / GSAP</strong> drive interactive transitions.
+            </p>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              The Hero particle canvas (<code>HeroParticleSection</code>) and the interactive <code>LiveWorkReel</code> showcase use these libraries while respecting <code>prefers-reduced-motion</code>.
+            </div>
+          </div>
+
+          <!-- React Hook Form + Zod + TipTap -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>React Hook Form, Zod &amp; TipTap</h4>
+              <span class="tech-cat">Forms &amp; CMS</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> <strong>React Hook Form</strong> handles fast form state without unnecessary re-renders; <strong>Zod</strong> validates data shapes on both client and server; <strong>TipTap</strong> provides a rich-text WYSIWYG editor in <code>/admin</code>.
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">User Input</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">Zod Schema Check</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">Safe DB Write</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              On <code>/contact</code>, if a visitor enters an invalid email, Zod blocks submission instantly on the client and also re-validates on the server in <code>/api/enquiry</code>.
+            </div>
+          </div>
+
+          <!-- Argon2, otplib, sanitize-html -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Argon2id, otplib, qrcode &amp; sanitize-html</h4>
+              <span class="tech-cat">Security &amp; 2FA</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> Protects admin accounts and user inputs. <strong>Argon2id</strong> hashes passwords securely, <strong>otplib + qrcode</strong> power Google Authenticator 2FA, and <strong>sanitize-html</strong> strips malicious scripts from CMS HTML.
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">Password</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">Argon2id + TOTP 2FA</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">HTTP-Only Session</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              Even if someone inspected the <code>admin_users</code> table, passwords are stored as irreversible Argon2id hashes and login still requires a 6-digit TOTP code.
+            </div>
+          </div>
+
+          <!-- Sharp & Nodemailer -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Sharp &amp; Nodemailer</h4>
+              <span class="tech-cat">Media &amp; Email</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> <strong>Sharp</strong> is a high-speed C++ image engine that resizes, compresses, and strips EXIF metadata from uploaded images. <strong>Nodemailer</strong> sends transactional SMTP emails.
+            </p>
+            <div class="mini-diagram">
+              <span class="mini-node">Raw Upload</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node hi">Sharp Optimize</span>
+              <span class="mini-arr">→</span>
+              <span class="mini-node">/api/media/[id]</span>
+            </div>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              Sharp generated the <code>1200×630</code> branded <code>/og-image.png</code> social card and optimizes admin uploads; Nodemailer emails <code>hello@vardhel.com</code> whenever a new enquiry arrives.
+            </div>
+          </div>
+
+          <!-- Vitest, Playwright, Docker -->
+          <div class="tech-card">
+            <div class="tech-head">
+              <h4>Vitest, Playwright, axe-core &amp; Docker</h4>
+              <span class="tech-cat">Testing &amp; Ops</span>
+            </div>
+            <p class="tech-what">
+              <strong>What it does:</strong> <strong>Vitest</strong> runs fast unit tests, <strong>Playwright + axe-core</strong> test real browser flows and WCAG accessibility, and <strong>Docker</strong> packages the app into a reproducible production container.
+            </p>
+            <div class="tech-example">
+              <strong>Simple Example in Vardhel</strong>
+              <code>Dockerfile</code> runs a multi-stage build (compile TypeScript + Prisma generate → minimal non-root Node runner) so local, staging, and production behave identically.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function showFlow(id, btn) {
+      document.querySelectorAll('.flow-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.flow-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('flow-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

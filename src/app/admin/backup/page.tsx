@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth/session";
 import { Download, Database, ShieldCheck } from "lucide-react";
+import { ContentImportCard } from "@/components/admin/content-import-card";
 
 export default async function AdminBackupPage() {
   const session = await getAdminSession();
@@ -38,7 +39,9 @@ export default async function AdminBackupPage() {
           </a>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#0d1326] p-6 space-y-4">
+        <ContentImportCard />
+
+        <div className="rounded-2xl border border-white/10 bg-[#0d1326] p-6 space-y-4 md:col-span-2">
           <div className="flex items-center gap-2.5">
             <Database className="h-5 w-5 text-indigo-400" />
             <h2 className="text-lg font-bold text-white">
