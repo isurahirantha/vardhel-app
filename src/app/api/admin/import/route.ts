@@ -587,8 +587,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 10. FAQs + Translations
-    if (Array.isArray(d.faqs)) {
+    // 10. FAQs + Translations (replace active set so mismatched local/prod CUIDs don't duplicate)
+    if (Array.isArray(d.faqs) && d.faqs.length > 0) {
+      const importedFaqIds: string[] = [];
       for (const item of d.faqs as Array<{
         id?: string;
         group?: string;
@@ -602,6 +603,7 @@ export async function POST(req: NextRequest) {
         }>;
       }>) {
         if (!item.id) continue;
+        importedFaqIds.push(item.id);
         const faq = await prisma.faq.upsert({
           where: { id: item.id },
           update: {
@@ -638,6 +640,13 @@ export async function POST(req: NextRequest) {
           }
         }
         summary.faqs++;
+      }
+
+      if (importedFaqIds.length > 0) {
+        await prisma.faq.updateMany({
+          where: { id: { notIn: importedFaqIds }, deletedAt: null },
+          data: { isPublished: false, deletedAt: new Date() },
+        });
       }
     }
 
