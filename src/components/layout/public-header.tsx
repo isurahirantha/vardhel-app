@@ -169,23 +169,6 @@ export function PublicHeader({
                     </div>
                   </Link>
                   <Link
-                    href="/services/web-development"
-                    onClick={() => setServicesOpen(false)}
-                    className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-surface-elevated)]"
-                  >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15 text-teal-400">
-                      <Code2 className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-[var(--text-primary)]">
-                        Custom Software & Web
-                      </p>
-                      <p className="text-[11px] text-[var(--text-muted)]">
-                        Scalable architectures & platforms
-                      </p>
-                    </div>
-                  </Link>
-                  <Link
                     href="/services/social-media-setup-management"
                     onClick={() => setServicesOpen(false)}
                     className="flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-[var(--bg-surface-elevated)]"
