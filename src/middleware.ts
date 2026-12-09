@@ -58,6 +58,14 @@ function buildSecurityHeaders(nonce: string, isAdmin: boolean): Headers {
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // 301 permanent redirect for retired Sinhala (/si) routes -> English (/en)
+  if (pathname === "/si" || pathname.startsWith("/si/")) {
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname = pathname === "/si" ? "/en" : `/en${pathname.slice(3)}`;
+    return NextResponse.redirect(targetUrl, 301);
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
 
   const isAdminRoute =

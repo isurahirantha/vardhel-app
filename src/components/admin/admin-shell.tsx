@@ -69,10 +69,9 @@ const ADMIN_NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    group: "LOCALIZATION & SYSTEM",
+    group: "SYSTEM",
     items: [
-      { href: "/admin/ui-text", label: "UI Text (EN/SI)", icon: HelpCircle },
-      { href: "/admin/translations", label: "Translation Center", icon: Languages },
+      { href: "/admin/ui-text", label: "UI Text", icon: HelpCircle },
       { href: "/admin/settings", label: "Site Settings", icon: Settings },
       { href: "/admin/security", label: "Security & 2FA", icon: Shield },
       { href: "/admin/audit-log", label: "Audit Log", icon: ScrollText },

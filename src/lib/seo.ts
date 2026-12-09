@@ -22,9 +22,8 @@ export function buildPageMetadata({
   noIndex?: boolean;
 }): Metadata {
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
-  const canonicalUrl = `${SITE_URL}/${locale}${normalizedPath}`;
   const enUrl = `${SITE_URL}/en${normalizedPath}`;
-  const siUrl = `${SITE_URL}/si${normalizedPath}`;
+  const canonicalUrl = enUrl;
 
   return {
     title,
@@ -33,13 +32,12 @@ export function buildPageMetadata({
       canonical: canonicalUrl,
       languages: {
         en: enUrl,
-        si: siUrl,
         "x-default": enUrl,
       },
     },
     openGraph: {
       type: "website",
-      locale: locale === "si" ? "si_LK" : "en_US",
+      locale: "en_US",
       url: canonicalUrl,
       siteName: "Vardhel",
       title,

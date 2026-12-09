@@ -35,19 +35,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const allPaths = [...staticPaths, ...dynamicPaths];
 
-  return allPaths.flatMap((p) =>
-    (["en", "si"] as const).map((locale) => ({
-      url: `${SITE_URL}/${locale}${p}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: p === "" ? 1.0 : 0.8,
-      alternates: {
-        languages: {
-          en: `${SITE_URL}/en${p}`,
-          si: `${SITE_URL}/si${p}`,
-          "x-default": `${SITE_URL}/en${p}`,
-        },
-      },
-    }))
-  );
+  return allPaths.map((p) => ({
+    url: `${SITE_URL}/en${p}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: p === "" ? 1.0 : 0.8,
+  }));
 }

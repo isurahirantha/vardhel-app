@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
+import { routing, type SupportedLocale } from "@/i18n/routing";
 import { getGlobalSiteConfig } from "@/server/services/settings.service";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicFooter } from "@/components/layout/public-footer";
@@ -18,11 +18,11 @@ export default async function LocalePublicLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!routing.locales.includes(locale as "en" | "si")) {
+  if (!routing.locales.includes(locale as SupportedLocale)) {
     notFound();
   }
 
-  const validLocale = locale as "en" | "si";
+  const validLocale = locale as SupportedLocale;
   const [messages, siteConfig, tCta, tFooter] = await Promise.all([
     getMessages(),
     getGlobalSiteConfig(validLocale),

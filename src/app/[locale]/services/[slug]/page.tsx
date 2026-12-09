@@ -56,63 +56,78 @@ export default async function ServiceDetailPage({
   );
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 space-y-10">
-      <Link
-        href="/services"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:underline"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>{validLocale === "si" ? "සියලුම සේවාවන්" : "Back to Services"}</span>
-      </Link>
-
-      <div className="space-y-4">
-        <span className="rounded-full bg-orange-600/20 px-3 py-1 text-xs font-semibold text-orange-400">
-          {service.categoryName}
-        </span>
-        <h1 className="text-[length:var(--text-h1)] font-bold text-white">
-          {service.title}
-        </h1>
-        <p className="text-lg text-indigo-300">{service.shortDescription}</p>
-      </div>
-
+    <section className="relative overflow-hidden bg-[var(--bg-surface-elevated)] border-b border-[var(--border-subtle)] py-12 lg:py-16">
       <div
-        className="glass-card rounded-3xl p-8 text-base leading-relaxed text-slate-200 space-y-4"
-        dangerouslySetInnerHTML={{ __html: service.longDescriptionHtml }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[560px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-3xl"
       />
+      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+        <Link
+          href="/services"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>{validLocale === "si" ? "සියලුම සේවාවන්" : "Back to Services"}</span>
+        </Link>
 
-      <div className="glass-card rounded-3xl p-8">
-        <h2 className="text-xl font-bold text-white">
-          {validLocale === "si" ? "ඇතුළත් විශේෂාංග" : "What Is Included"}
-        </h2>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {service.features.map((f, idx) => (
-            <div key={idx} className="flex items-start gap-3 text-sm text-slate-200">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
-              <span>{f}</span>
+        <div className="space-y-3.5">
+          <span className="inline-flex items-center rounded-full border border-emerald-600/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            {service.categoryName}
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)]">
+            {service.title}
+          </h1>
+          <p className="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
+            {service.shortDescription}
+          </p>
+        </div>
+
+        {service.longDescriptionHtml && (
+          <div
+            className="glass-card rounded-3xl p-6 sm:p-8 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] space-y-4 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[var(--text-primary)] [&_strong]:text-[var(--text-primary)]"
+            dangerouslySetInnerHTML={{ __html: service.longDescriptionHtml }}
+          />
+        )}
+
+        {service.features.length > 0 && (
+          <div className="glass-card rounded-3xl p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[var(--text-primary)]">
+              {validLocale === "si" ? "ඇතුළත් විශේෂාංග" : "What Is Included"}
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {service.features.map((f, idx) => (
+                <div
+                  key={idx}
+                  className="flex items-start gap-3 text-sm text-[var(--text-secondary)]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <span>{f}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3.5">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="keep-white inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 hover:opacity-95 transition-all"
+          >
+            <MessageCircle className="keep-white h-4 w-4" />
+            <span className="keep-white">
+              {tCta("enquire_now")} ({service.title})
+            </span>
+          </a>
+          <Link
+            href="/contact"
+            className="glass-card inline-flex min-h-[48px] items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[var(--text-primary)] hover:border-emerald-500/50 transition-all"
+          >
+            <span>{tCta("start_project")}</span>
+          </Link>
         </div>
       </div>
-
-      <div className="flex flex-wrap items-center gap-4">
-        <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-orange-600 px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-orange-600/25 hover:bg-orange-500"
-        >
-          <MessageCircle className="h-5 w-5" />
-          <span>
-            {tCta("enquire_now")} ({service.title})
-          </span>
-        </a>
-        <Link
-          href="/contact"
-          className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
-        >
-          <span>{tCta("start_project")}</span>
-        </Link>
-      </div>
-    </div>
+    </section>
   );
 }
