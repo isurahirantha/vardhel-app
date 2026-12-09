@@ -48,8 +48,7 @@ export function PublicFooter({
 }: PublicFooterProps) {
   const currentYear = new Date().getFullYear();
 
-  const displayEmail =
-    email && !email.toLowerCase().endsWith("@gmail.com") ? email : "hello@vardhel.com";
+  const displayEmail = email || "vardhel.official@gmail.com";
   const displayAddress =
     address && address !== "Sri Lanka · Global Delivery"
       ? address
