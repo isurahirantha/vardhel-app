@@ -85,12 +85,22 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             --exclude ".git/" \
             --exclude ".github/" \
+            --exclude ".agents/" \
             --exclude "node_modules/" \
             --exclude ".next/" \
             --exclude ".env*" \
             --exclude "/storage/" \
             --exclude "backups/" \
             --exclude "logs/" \
+            --exclude "docs/" \
+            --exclude "tests/" \
+            --exclude "logo/" \
+            --exclude "*.md" \
+            --exclude "screencapture-vardhel.png" \
+            --exclude "vardhel-revamped.html" \
+            --exclude "playwright.config.ts" \
+            --exclude "vitest.config.ts" \
+            --exclude "docker-compose.yml" \
             ./ "${VPS_USER}@${VPS_HOST}:/home/web/vardhel/"
 
       # ----------------------------------------
