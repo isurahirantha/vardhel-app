@@ -223,12 +223,16 @@ export default async function HomePage({
                   <div className="mt-7 flex flex-wrap items-center gap-3.5">
                     <Link
                       href="/contact"
-                      className="keep-white inline-flex min-h-[48px] items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition-all hover:opacity-95"
+                      className="group keep-white relative inline-flex min-h-[48px] items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 px-7 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/25 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:from-emerald-500 hover:to-teal-500 hover:shadow-xl hover:shadow-emerald-500/35 active:translate-y-0 active:scale-[0.97] active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2"
                     >
-                      <span className="keep-white">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+                      />
+                      <span className="keep-white relative z-10">
                         {validLocale === "si" ? tCta("grow_business") : "Book a Free Consultation"}
                       </span>
-                      <ArrowUpRight className="keep-white h-4 w-4" />
+                      <ArrowUpRight className="keep-white relative z-10 h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                     <a
                       href="#how-it-works"
