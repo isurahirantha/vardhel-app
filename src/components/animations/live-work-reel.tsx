@@ -157,11 +157,8 @@ export function LiveWorkReel({
       };
     });
 
-    // Ensure all 3 built-in client reels appear even if DB only has partial projects
-    const extras = CLIENT_SLIDES.filter(
-      (c) => !mapped.some((m) => findFallback(m.name, m.name)?.id === c.id)
-    );
-    return [...mapped, ...extras];
+    // 100% dynamic from /admin/projects; only fall back to built-in slides if DB has 0 published projects
+    return mapped.length > 0 ? mapped : CLIENT_SLIDES;
   }, [projects]);
 
   const items: WorkspaceItem[] = useMemo(() => {
