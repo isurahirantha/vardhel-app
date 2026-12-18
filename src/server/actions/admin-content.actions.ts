@@ -273,6 +273,17 @@ export async function saveProductAction(input: {
   videoType?: string;
   videoUrl?: string;
   techStack: string[];
+  opsMeta?: {
+    goLiveDate?: string;
+    domainName?: string;
+    domainRegistrar?: string;
+    domainRegisteredDate?: string;
+    domainExpiryDate?: string;
+    hostingProvider?: string;
+    hostingPurchasedDate?: string;
+    hostingExpiryDate?: string;
+    renewalNotes?: string;
+  };
   en: {
     name: string;
     tagline: string;
@@ -622,6 +633,17 @@ export async function saveProjectAction(input: {
   videoType?: string;
   videoUrl?: string;
   techStack: string[];
+  opsMeta?: {
+    goLiveDate?: string;
+    domainName?: string;
+    domainRegistrar?: string;
+    domainRegisteredDate?: string;
+    domainExpiryDate?: string;
+    hostingProvider?: string;
+    hostingPurchasedDate?: string;
+    hostingExpiryDate?: string;
+    renewalNotes?: string;
+  };
   en: {
     title: string;
     clientName: string;
@@ -686,6 +708,7 @@ export async function saveProjectAction(input: {
           videoType: input.videoType || null,
           videoUrl: input.videoUrl?.trim() || null,
           techStackJson: input.techStack.map((t) => sanitizePlainText(t)).filter(Boolean),
+          ...(input.opsMeta ? { opsMetaJson: input.opsMeta } : {}),
         },
       })
     : await prisma.project.create({
@@ -700,6 +723,7 @@ export async function saveProjectAction(input: {
           videoType: input.videoType || null,
           videoUrl: input.videoUrl?.trim() || null,
           techStackJson: input.techStack.map((t) => sanitizePlainText(t)).filter(Boolean),
+          ...(input.opsMeta ? { opsMetaJson: input.opsMeta } : {}),
         },
       });
 

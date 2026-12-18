@@ -613,6 +613,7 @@ model Project {
   videoType    String?     @map("video_type") @db.VarChar(32)
   videoUrl     String?     @map("video_url") @db.VarChar(512)
   techStackJson Json?      @map("tech_stack_json")
+  opsMetaJson   Json?      @map("ops_meta_json") // Internal-only: go-live, domain & hosting renewal dates
   projectType  ProjectType @default(CLIENT_PROJECT) @map("project_type")
   completedOn  DateTime?   @map("completed_on")
   isDemo       Boolean     @default(false) @map("is_demo")

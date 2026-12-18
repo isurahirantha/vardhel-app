@@ -43,6 +43,20 @@ export default async function AdminProjectsPage() {
       techStack: Array.isArray(p.techStackJson)
         ? (p.techStackJson as string[])
         : [],
+      opsMeta:
+        p.opsMetaJson && typeof p.opsMetaJson === "object" && !Array.isArray(p.opsMetaJson)
+          ? (p.opsMetaJson as AdminProjectItem["opsMeta"])
+          : {
+              goLiveDate: "",
+              domainName: "",
+              domainRegistrar: "",
+              domainRegisteredDate: "",
+              domainExpiryDate: "",
+              hostingProvider: "",
+              hostingPurchasedDate: "",
+              hostingExpiryDate: "",
+              renewalNotes: "",
+            },
       en: {
         title: en?.title ?? p.slug,
         clientName: en?.clientName ?? "",
