@@ -35,6 +35,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/SVG/iconlogo.svg",
   },
+  verification: {
+    google: "GbkwAucw1MV1X0QQISwcWCj0eGsFJnR_92C1hmcyqlM",
+  },
   openGraph: {
     type: "website",
     siteName: "Vardhel",
