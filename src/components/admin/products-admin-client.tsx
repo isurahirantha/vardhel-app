@@ -310,7 +310,7 @@ export function ProductsAdminClient({
             )}
             {selected.slug && (
               <a
-                href={`/en/products/${selected.slug}`}
+                href={`/products/${selected.slug}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300 hover:text-orange-400"

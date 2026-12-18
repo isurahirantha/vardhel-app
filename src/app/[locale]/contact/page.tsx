@@ -168,7 +168,7 @@ export default async function ContactPage({
             <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-center">
               <EnquiryForm
                 locale={validLocale}
-                sourcePage={`/${validLocale}/contact`}
+                sourcePage="/contact"
                 whatsappHref={waHref}
                 labels={{
                   name: tForm("name"),

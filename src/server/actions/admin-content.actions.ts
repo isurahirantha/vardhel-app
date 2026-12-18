@@ -17,7 +17,7 @@ import type { Prisma } from "@prisma/client";
 function revalidateAllPublicRoutes() {
   invalidateUiStringsCache();
   revalidatePath("/", "layout");
-  revalidatePath("/en", "layout");
+  revalidatePath("/", "layout");
   revalidatePath("/si", "layout");
 }
 

@@ -22,8 +22,7 @@ export function buildPageMetadata({
   noIndex?: boolean;
 }): Metadata {
   const normalizedPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
-  const enUrl = `${SITE_URL}/en${normalizedPath}`;
-  const canonicalUrl = enUrl;
+  const canonicalUrl = `${SITE_URL}${normalizedPath || "/"}`;
 
   return {
     title,
@@ -31,8 +30,8 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        en: enUrl,
-        "x-default": enUrl,
+        en: canonicalUrl,
+        "x-default": canonicalUrl,
       },
     },
     openGraph: {

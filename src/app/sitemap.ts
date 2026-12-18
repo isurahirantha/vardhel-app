@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allPaths = [...staticPaths, ...dynamicPaths];
 
   return allPaths.map((p) => ({
-    url: `${SITE_URL}/en${p}`,
+    url: `${SITE_URL}${p || "/"}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1.0 : 0.8,

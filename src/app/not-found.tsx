@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <div className="mt-6 flex gap-3">
         <Link
-          href="/en"
+          href="/"
           className="rounded-full bg-orange-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-orange-500"
         >
           Back to Home (EN)

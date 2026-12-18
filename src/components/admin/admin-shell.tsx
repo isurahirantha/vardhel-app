@@ -115,7 +115,7 @@ export function AdminShell({
             </span>
           </div>
           <Link
-            href="/en"
+            href="/"
             target="_blank"
             className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-emerald-600"
           >
@@ -200,7 +200,7 @@ export function AdminShell({
             <span className="text-sm font-bold text-slate-900">Vardhel Admin</span>
           </div>
           <Link
-            href="/en"
+            href="/"
             target="_blank"
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700"
           >

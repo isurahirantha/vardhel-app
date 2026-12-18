@@ -1,27 +1,47 @@
-# Vardhel
+# VARDHEL
 
-> Your Vision, Our Framework — AI-driven business growth systems, custom software engineering, flagship Loom SaaS platforms, and digital brand growth based in Colombo, Sri Lanka.
+> Your Vision, Our Framework — Intelligence-Led Business Growth. Beyond digital solutions, built around business growth in Colombo, Sri Lanka.
 
-## About Vardhel
-Vardhel helps ambitious businesses transform ideas into measurable revenue. Backed by VARDHEL, our AI-driven business growth system, we pinpoint high-impact opportunities, engineer custom web/mobile software, and manage digital growth channels with 100% client IP ownership.
+## About VARDHEL
+At VARDHEL, we believe meaningful business growth begins with understanding the business itself. We bring businesses into our AI-powered Business Growth Intelligence System, combining research, market intelligence, strategic planning, and continuous performance tracking with technology-driven execution.
 
-## Flagship Products
-- [EventLoom](https://www.vardhel.com/en/products/eventloom): Event operations, bookings, inventory control, and guest intelligence platform.
-- [CaptureLoom](https://www.vardhel.com/en/products/captureloom): Smart studio media delivery, client proofing, and workflow automation.
-- [PromoLoom](https://www.vardhel.com/en/products/promoloom): Campaign tracking, ROI analytics, and customer engagement suite.
+Our multidisciplinary expertise spans business intelligence, software engineering, digital strategy, and creative solutions — helping businesses identify opportunities, overcome challenges, and build the capabilities needed for sustainable growth. Clients retain 100% ownership of their custom-developed intellectual property, subject to agreed contractual terms.
+
+## Integrated Business Intelligence & Technology Capabilities
+- **AI & Business Intelligence:** Turning business data and market insights into actionable intelligence.
+- **Business Research & SEO:** Understanding competitors, markets, customer behaviour, and search opportunities.
+- **Strategic Growth Planning:** Developing tailored roadmaps based on business objectives and identified opportunities.
+- **Full-Stack Software Engineering:** Building custom software and digital platforms that solve real business challenges.
+- **Conversion-Focused UI/UX:** Designing intuitive digital experiences that turn visitors into customers.
+- **Digital Presence & Growth:** Developing and improving websites, social media channels, and digital customer engagement.
+- **Workflow Automation:** Streamlining business processes through intelligent automation and integration.
+- **Cloud Infrastructure & Security:** Building secure, scalable, and reliable technology foundations.
+
+## How We Work
+1. **Understand:** Onboard your business to understand its goals, audience, market, and resources.
+2. **Research:** Analyse competitors, market conditions, customer behaviour, and emerging opportunities using available evidence.
+3. **Strategize:** Translate research insights into a tailored growth roadmap.
+4. **Monitor:** Continuously track relevant performance indicators, evaluate progress, and identify new opportunities.
+5. **Execute & Improve:** Execute strategies through software, websites, and digital channels, continuously improving based on performance insights.
+
+## Flagship Loom Platforms
+- [EventLoom](https://www.vardhel.com/products/eventloom): Event operations, bookings, inventory control, and guest intelligence platform.
+- [CaptureLoom](https://www.vardhel.com/products/captureloom): Smart studio media delivery, client proofing, and workflow automation.
+- [PromoLoom](https://www.vardhel.com/products/promoloom): Campaign tracking, ROI analytics, and customer engagement suite.
 
 ## Core Pages
-- [Home (EN)](https://www.vardhel.com/en)
-- [Home (SI)](https://www.vardhel.com/si)
-- [Services](https://www.vardhel.com/en/services)
-- [Products](https://www.vardhel.com/en/products)
-- [Live Work & Projects](https://www.vardhel.com/en/projects)
-- [Growth Partnership](https://www.vardhel.com/en/growth)
-- [About Vardhel](https://www.vardhel.com/en/about)
-- [Contact Us](https://www.vardhel.com/en/contact)
+- [Home](https://www.vardhel.com/)
+- [About VARDHEL](https://www.vardhel.com/about)
+- [Services & Capabilities](https://www.vardhel.com/services)
+- [Flagship Products](https://www.vardhel.com/products)
+- [Live Work & Projects](https://www.vardhel.com/projects)
+- [Growth Partnership](https://www.vardhel.com/growth)
+- [Client Feedback](https://www.vardhel.com/feedback)
+- [Contact Us](https://www.vardhel.com/contact)
 
 ## Contact
 - Website: https://www.vardhel.com
 - Email: vardhel.official@gmail.com
+- Phone / WhatsApp: +94 76 799 6381
 - Location: Colombo, Sri Lanka
-
+- Business Hours: Monday – Friday, 9:00 AM – 6:00 PM (Sri Lanka Time, UTC+5:30)
